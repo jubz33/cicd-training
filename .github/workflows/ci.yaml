@@ -7,5 +7,6 @@ jobs:
     steps: 
       - name: Say Hello
         run: echo "Hello,"
+      - name: Check Directory
+        run: pwd
         
-
