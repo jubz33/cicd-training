@@ -3,6 +3,10 @@ on:
   push:
   workflow_dispatch:
 
+permissions: 
+  contents: read
+  packages: write
+
 jobs: 
   build:
     runs-on: ubuntu-latest
@@ -25,3 +29,10 @@ jobs:
         run: curl -f http://localhost:8080
       - name: get website
         run: curl -fsS http://localhost:8080 | grep "Welcome to Ci/CD"
+      - name: docker save image
+        run: docker save -o cicd-image.tar cicd:v1 
+      - name: name artifact
+        uses: actions/upload-artifact@v4
+        with: 
+          name: cicd-image
+          path: cicd-image.tar
