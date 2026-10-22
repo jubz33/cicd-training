@@ -17,3 +17,5 @@ jobs:
         run: test -f .github/workflows/ci.yaml
       - name: build docker image
         run: docker build -t cicd:v1 .
+      - name: build container
+        run: docker run -d --name ci-test -p 8080:80 cicd:v1
