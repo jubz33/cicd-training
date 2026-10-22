@@ -19,3 +19,5 @@ jobs:
         run: docker build -t cicd:v1 .
       - name: build container
         run: docker run -d --name ci-test -p 8080:80 cicd:v1
+      - name: test website
+        run: curl -f http://localhost:8080
