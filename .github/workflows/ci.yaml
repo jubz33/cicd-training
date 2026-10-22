@@ -13,5 +13,5 @@ jobs:
         run: pwd
       - name: List Files
         run: ls -la
-
-
+      - name: check file
+        run: test -f .github/workflows/ci.yaml
