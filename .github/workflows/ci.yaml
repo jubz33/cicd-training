@@ -13,22 +13,31 @@ jobs:
     steps: 
       - name: checkout repo
         uses: actions/checkout@v4  
+        
       - name: Say Hello
         run: echo "Hello,"
+
       - name: Check Directory
         run: pwd
+
       - name: List Files
         run: ls -la
+
       - name: check file
         run: test -f .github/workflows/ci.yaml
+
       - name: build docker image
         run: docker build -t cicd:v1 .
+
       - name: build container
         run: docker run -d --name ci-test -p 8080:80 cicd:v1
+
       - name: test website
         run: curl -f http://localhost:8080
+
       - name: get website
         run: curl -fsS http://localhost:8080 | grep "Welcome to Ci/CD"
+
       - name: docker save image
         run: docker save -o cicd-image.tar cicd:v1 
 
