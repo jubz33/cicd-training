@@ -1,0 +1,45 @@
+name: release-pipe
+
+on:
+  workflow_run:
+    workflows: ["first-pipe"]
+    types: [completed]
+
+permissions: 
+  contents: read
+  packages: write
+  actions: read 
+
+jobs:
+  build:
+    if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'master' && github.event.workflow_run.head_repository.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout repo
+        uses: actions/checkout@v4
+        with: 
+          ref: ${{ github.event.workflow_run.head_sha }}
+      
+      - name: download artifact
+        uses: actions/download-artifact@v4
+        with: 
+          name: cicd-image
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      
+      - name: login to GHCR
+        uses: docker/login-action@v3
+        with: 
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: load docker image
+        run: docker load -i cicd-image.tar
+
+      - name: tag docker image
+        run: docker tag cicd:v1 ghcr.io/jubz33/cicd:v1
+
+      - name: push docker image
+        run: docker push ghcr.io/jubz33/cicd:v1
+      
