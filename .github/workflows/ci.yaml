@@ -1,4 +1,4 @@
-name: first-pipe
+name: CI-Build-and-Test
 on: 
   push:
   workflow_dispatch:
@@ -13,7 +13,7 @@ jobs:
     steps: 
       - name: checkout repo
         uses: actions/checkout@v4  
-        
+
       - name: Say Hello
         run: echo "Hello,"
 

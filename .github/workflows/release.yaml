@@ -1,8 +1,8 @@
-name: release-pipe
+name: CD-Publish-to-GHCR
 
 on:
   workflow_run:
-    workflows: ["first-pipe"]
+    workflows: ["CI-Build-and-Test"]
     types: [completed]
 
 permissions: 
