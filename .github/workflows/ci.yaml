@@ -1,5 +1,7 @@
 name: first-pipe
-on: push
+on: 
+  push:
+  workflow_dispatch:
 
 jobs: 
   build:
