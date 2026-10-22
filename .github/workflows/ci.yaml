@@ -23,3 +23,5 @@ jobs:
         run: docker run -d --name ci-test -p 8080:80 cicd:v1
       - name: test website
         run: curl -f http://localhost:8080
+      - name: get website
+        run: curl -fsS http://localhost:8080 | grep "Welcome to Ci/CD"
