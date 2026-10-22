@@ -14,4 +14,4 @@ jobs:
       - name: List Files
         run: ls -la
       - name: check file
-        run: test -f .github/workflows/ci.yaml
+        run: test -f .github/workflows/missing.yaml
